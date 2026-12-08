@@ -220,7 +220,9 @@ def errorhandlers(app):
     def handle_attribute_error(e):
         """Destroy session and redirect to login page."""
         logging.exception(f"AttributeError: {e}")
-        return redirect(url_for('auth.login', next=request.full_path))
+        if not current_user.is_authenticated:
+            return redirect(url_for('auth.login', next=request.full_path))
+        raise e
 
     @app.errorhandler(irods.exception.CAT_INVALID_USER)
     def invalid_user(e):
