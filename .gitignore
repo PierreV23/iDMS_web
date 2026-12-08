@@ -19,3 +19,4 @@ tmp/
 src/idms_web.egg-info/*
 .vscode/*
 .venv
+.direnv
