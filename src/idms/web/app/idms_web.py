@@ -241,7 +241,6 @@ def init_dbs(app):
     jobs_db.init_app(app)
     search_db.init_app(app)
     UserManager().init_loop()
-    # irods_manager.init_app(app.config.get('IRODS_ENVS', {}),
     if not app.config.get('DISABLE_PLUGINS', False):
         for f in app.plugin_manager.postfork_functions:
             logging.info(f'Running plugin postfork function {f.__qualname__}')
