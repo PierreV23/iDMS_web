@@ -620,7 +620,7 @@ def generate_external_url(dataset_id, ticket):
     Returns:
         str: External data URL
     """
-    base = current_user.irods_env.get('external_url', '')
+    base = current_user.web_env.get('external_url', '')
     url = f'{base}/{dataset_id}-{ticket}'
     return url
 
@@ -660,7 +660,7 @@ def coll_actions():
 def sharetable():
     collection = request.args.get('collection')
     coll_id = cached_iqry.qcollproperty(collection, 'id')
-    shares, status = rest_call('GET', f'collections/{ coll_id }/shares', prefix='/external', user=current_user.username, passwd=current_user.password)
+    shares, status = rest_call('GET', f'collections/{ coll_id }/shares', prefix='/external', user=current_user.username, passwd=current_user.native_password)
     if status != 200:
         return {}
     # User-friendly endtime formatting:
@@ -682,7 +682,7 @@ def actions_newshare():
             requestdata['endtime'] = int(time.mktime(datetime.strptime(formdata['enddate'], '%d/%m/%Y').timetuple()))
         except:
             return {'result': 'Invalid time value'}
-    data, result = rest_call('POST', f'collections/{coll_id}/shares', prefix='/external', data=requestdata, user=current_user.username, passwd=current_user.password)
+    data, result = rest_call('POST', f'collections/{coll_id}/shares', prefix='/external', data=requestdata, user=current_user.username, passwd=current_user.native_password)
     data['result'] = result
     data['url'] = generate_external_url(data.get('dataset_id', ''), data.get('string', ''))
     return data
@@ -692,7 +692,7 @@ def actions_deleteshare():
     data = request.form.to_dict()
     collection_id = data.get('collection_id')
     ticket_id = data.get('ticket_id')
-    data, result = rest_call('DELETE', f'collections/{collection_id}/shares/{ticket_id}', prefix='/external', user=current_user.username, passwd=current_user.password)
+    data, result = rest_call('DELETE', f'collections/{collection_id}/shares/{ticket_id}', prefix='/external', user=current_user.username, passwd=current_user.native_password)
     return data, result
 
 @bp.route('shared')
@@ -701,7 +701,7 @@ def shared_collections():
 
 @bp.route('_shared_colls')
 def shared_collections_table():
-    colls, result = rest_call('GET', 'collections', prefix='/external', user=current_user.username, passwd=current_user.password)
+    colls, result = rest_call('GET', 'collections', prefix='/external', user=current_user.username, passwd=current_user.native_password)
     data = [ {'collection': datafield('collection', r.get('path'), Datatypes.IRODS_COLLECTION).htmlstring} for r in colls ]
     columns = [
         { "field": "collection", "title": "Collection", "sortable": True }
