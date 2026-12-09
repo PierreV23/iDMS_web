@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "idms-web"
 license = { text = "EUPL-1.2"}
 dynamic = ["version"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 description = "iDMS Web Interface"
 dependencies = [
    "apscheduler",
