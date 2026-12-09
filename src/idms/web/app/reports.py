@@ -45,26 +45,6 @@ def projectdata_in_resource(project, resource):
             
     return usage
 
-@bp.route('_irods_sessionreport')
-def irods_sessionreport():
-    return jsonify(irods_manager.reportdata())
-
-@bp.route('/irodssessions')
-def irodssessions():
-    """Create a report of active iRODS Sessions
-
-    Returns:
-        rendered template
-    """    
-    columns = [
-        { "field": "Environment", "title": "Environment", "sortable": True },
-        { "field": "User", "title": "User", "sortable": True },
-        { "field": "State", "title": "State", "sortable": True },
-        { "field": "Timestamp", "title": "Last use", "sortable": True },
-        { "field": "Active_timeout", "title": "Active timeout", "sortable": True},
-        { "field": "Idle_timeout", "title": "Idle timeout", "sortable": True}        
-    ]
-    return render_template('report_irodssessions.html', columns=columns)
 
 @bp.route('/_download')
 def download_report():
